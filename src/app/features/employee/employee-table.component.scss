@@ -1,0 +1,57 @@
+.employee-table-shell {
+  display: grid;
+  gap: 1rem;
+  background: #ffffff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.06);
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.employee-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 100%;
+}
+
+.employee-table th,
+.employee-table td {
+  padding: 0.95rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.employee-table th {
+  font-weight: 700;
+  color: #334155;
+}
+
+.employee-row {
+  transition: background 0.2s ease;
+}
+
+.employee-row[aria-selected='true'] {
+  background: #eff6ff;
+}
+
+.row-button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #2563eb;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.table-note {
+  margin: 0;
+  color: #475569;
+  min-width: 220px;
+}

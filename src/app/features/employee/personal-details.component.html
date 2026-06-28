@@ -1,0 +1,78 @@
+<section class="section-shell" aria-labelledby="personal-section-title" [formGroup]="groupSignal()">
+  <div class="section-heading">
+    <h2 id="personal-section-title">Personal details</h2>
+    <p>Core identity and employee classification fields.</p>
+  </div>
+
+  <div class="field-grid">
+    <app-form-text-input
+      inputId="first-name"
+      label="First name"
+      placeholder="e.g. Ava"
+      formControlName="firstName"
+      [ariaDescribedBy]="firstNameErrorId"
+      [ariaInvalid]="hasFirstNameError.toString()"
+    ></app-form-text-input>
+
+    <app-form-text-input
+      inputId="last-name"
+      label="Last name"
+      placeholder="e.g. Choi"
+      formControlName="lastName"
+      [ariaDescribedBy]="lastNameErrorId"
+      [ariaInvalid]="hasLastNameError.toString()"
+    ></app-form-text-input>
+
+    <app-form-text-input
+      inputId="title"
+      label="Job title"
+      placeholder="e.g. Senior Engineer"
+      formControlName="title"
+    ></app-form-text-input>
+
+    <app-form-text-input
+      inputId="birth-date"
+      label="Birth date"
+      type="date"
+      placeholder="YYYY-MM-DD"
+      formControlName="birthDate"
+      [ariaDescribedBy]="birthDateErrorId"
+      [ariaInvalid]="hasBirthDateError.toString()"
+    ></app-form-text-input>
+
+    <div class="field-stack">
+      <label for="gender">Gender</label>
+      <select id="gender" formControlName="gender">
+        <option value="female">Female</option>
+        <option value="male">Male</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="error-list">
+    <p
+      *ngIf="hasFirstNameError"
+      class="error-message"
+      [id]="firstNameErrorId"
+    >
+      {{ getControlError(firstName, errorMessages.firstName) }}
+    </p>
+
+    <p
+      *ngIf="hasLastNameError"
+      class="error-message"
+      [id]="lastNameErrorId"
+    >
+      {{ getControlError(lastName, errorMessages.lastName) }}
+    </p>
+
+    <p
+      *ngIf="hasBirthDateError"
+      class="error-message"
+      [id]="birthDateErrorId"
+    >
+      {{ getBirthDateError() }}
+    </p>
+  </div>
+</section>

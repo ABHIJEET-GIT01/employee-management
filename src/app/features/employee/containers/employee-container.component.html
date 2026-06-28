@@ -1,0 +1,77 @@
+<section class="employee-shell">
+  <aside class="employee-panel" aria-label="Employee selection">
+    <div class="panel-header">
+      <h2>Employee records</h2>
+      <button type="button" class="button button-secondary" (click)="newEmployee()">New employee</button>
+    </div>
+
+    <ng-container *ngIf="employees().length > 0; else emptyState">
+      <ul class="record-list">
+        <li
+          *ngFor="let employee of employees(); trackBy: trackByEmployee"
+          class="record-item"
+          [class.selected]="employee.id === selectedEmployee()?.id"
+          (click)="selectEmployee(employee.id)"
+        >
+          <strong>{{ employee.personal.firstName }} {{ employee.personal.lastName }}</strong>
+          <small>{{ employee.role }} · {{ employee.status }}</small>
+        </li>
+      </ul>
+    </ng-container>
+
+    <ng-template #emptyState>
+      <div class="empty-state">
+        <p>No employee records are available yet.</p>
+      </div>
+    </ng-template>
+  </aside>
+
+  <main class="employee-editor">
+    <header class="editor-header">
+      <div>
+        <p class="eyebrow">Employee profile</p>
+        <h1>Employee form</h1>
+      </div>
+      <p class="form-state">State: {{ formStatus() }}</p>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="save()" class="editor-form">
+      <div class="top-controls">
+        <div class="field-stack">
+          <label for="status">Status</label>
+          <select id="status" formControlName="status">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="archived">Archived</option>
+          </select>
+        </div>
+
+        <div class="field-stack">
+          <label for="role">Role</label>
+          <select id="role" formControlName="role">
+            <option value="Engineer">Engineer</option>
+            <option value="People Ops">People Ops</option>
+            <option value="Manager">Manager</option>
+            <option value="Sales">Sales</option>
+            <option value="Finance">Finance</option>
+          </select>
+        </div>
+      </div>
+
+      <app-personal-details [group]="personalGroup"></app-personal-details>
+      <app-contact-details [group]="contactGroup"></app-contact-details>
+      <app-address [group]="addressGroup"></app-address>
+      <app-education [education]="educationArray"></app-education>
+      <app-experience [experience]="experienceArray"></app-experience>
+      <app-skills [skills]="skillsArray"></app-skills>
+      <app-salary [group]="salaryGroup"></app-salary>
+      <app-documents [documents]="documentsArray"></app-documents>
+      <app-review [form]="form" (edit)="handleReviewEdit($event)" (submit)="save()"></app-review>
+
+      <div class="form-actions">
+        <button type="submit" class="button button-primary">Save employee</button>
+        <button type="button" class="button button-secondary" (click)="cancel()">Reset form</button>
+      </div>
+    </form>
+  </main>
+</section>

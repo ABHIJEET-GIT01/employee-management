@@ -1,0 +1,35 @@
+<section class="section-shell" aria-labelledby="review-section-title">
+  <div class="section-heading">
+    <h2 id="review-section-title">Review</h2>
+    <p>Review the completed form sections before saving.</p>
+  </div>
+
+  <div class="summary-row">
+    <div>
+      <p class="summary-label">Name</p>
+      <p>{{ form.controls.personal.controls.firstName.value }} {{ form.controls.personal.controls.lastName.value }}</p>
+    </div>
+    <div>
+      <p class="summary-label">Role</p>
+      <p>{{ form.controls.role.value }}</p>
+    </div>
+    <div>
+      <p class="summary-label">Status</p>
+      <p>{{ form.controls.status.value }}</p>
+    </div>
+  </div>
+
+  <div class="validation-summary" *ngIf="validationSummary().length > 0">
+    <h3>Validation issues</h3>
+    <ul>
+      <li *ngFor="let p of validationSummary()">
+        <button type="button" class="link" (click)="triggerEdit(p)">{{ p }}</button>
+      </li>
+    </ul>
+  </div>
+
+  <div class="review-actions">
+    <button type="button" class="button button-secondary" (click)="triggerEdit('personal')">Edit personal</button>
+    <button type="button" class="button button-primary" (click)="triggerSubmit()">Submit</button>
+  </div>
+</section>

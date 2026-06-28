@@ -1,0 +1,45 @@
+.section-shell {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: #ffffff;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.summary-row {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.summary-label {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.status-box {
+  padding: 1rem;
+  background: #eef2ff;
+  border-radius: 0.75rem;
+  color: #3730a3;
+}
+
+.validation-warning {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+@media screen and (max-width: 760px) {
+  .summary-row {
+    grid-template-columns: 1fr;
+  }
+}

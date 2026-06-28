@@ -1,0 +1,99 @@
+<section class="section-shell" aria-labelledby="experience-section-title">
+  <div class="section-heading">
+    <h2 id="experience-section-title">Experience</h2>
+    <p>Track current and previous companies with calculating employment duration automatically.</p>
+  </div>
+
+  <div *ngIf="experience.length === 0; else experienceList" class="empty-state">
+    <p>No work history has been added yet.</p>
+    <button type="button" class="button button-secondary" (click)="addRecord()">Add experience</button>
+  </div>
+
+  <ng-template #experienceList>
+    <div class="experience-list">
+      <div class="experience-card" *ngFor="let record of experience.controls; let idx = index; trackBy: trackByIndex" [formGroup]="record">
+        <div class="experience-header">
+          <h3>Company {{ idx + 1 }}</h3>
+          <button type="button" class="button button-secondary" (click)="removeRecord(idx)">Remove</button>
+        </div>
+
+        <div class="grid-two">
+          <div>
+            <app-form-text-input
+              inputId="organization-{{ idx }}"
+              label="Current Company"
+              placeholder="Company name"
+              formControlName="organization"
+            ></app-form-text-input>
+            <p class="field-error" *ngIf="record.controls.organization.invalid && record.controls.organization.touched">
+              {{ getControlError(record.controls.organization) }}
+            </p>
+          </div>
+
+          <div>
+            <app-form-text-input
+              inputId="title-{{ idx }}"
+              label="Title"
+              placeholder="Job title"
+              formControlName="title"
+            ></app-form-text-input>
+            <p class="field-error" *ngIf="record.controls.title.invalid && record.controls.title.touched">
+              {{ getControlError(record.controls.title) }}
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-two">
+          <div>
+            <app-form-text-input
+              inputId="start-date-{{ idx }}"
+              label="Start date"
+              type="date"
+              formControlName="startDate"
+            ></app-form-text-input>
+            <p class="field-error" *ngIf="record.controls.startDate.invalid && record.controls.startDate.touched">
+              {{ getControlError(record.controls.startDate) }}
+            </p>
+          </div>
+
+          <div>
+            <label class="field-label" for="current-{{ idx }}">Current employee</label>
+            <div class="checkbox-row">
+              <input
+                id="current-{{ idx }}"
+                type="checkbox"
+                [checked]="isCurrent(record)"
+                (change)="toggleCurrent(record, $event.target.checked)"
+              />
+              <label for="current-{{ idx }}">Still employed here</label>
+            </div>
+            <app-form-text-input
+              *ngIf="!isCurrent(record)"
+              inputId="end-date-{{ idx }}"
+              label="End date"
+              type="date"
+              formControlName="endDate"
+            ></app-form-text-input>
+            <p class="field-error" *ngIf="record.controls.endDate.invalid && record.controls.endDate.touched">
+              {{ getControlError(record.controls.endDate) }}
+            </p>
+          </div>
+        </div>
+
+        <app-form-text-input
+          inputId="description-{{ idx }}"
+          label="Summary"
+          placeholder="Describe responsibilities"
+          formControlName="description"
+        ></app-form-text-input>
+
+        <div class="experience-summary">
+          <span>{{ isCurrent(record) ? 'Current role' : 'Previous role' }}</span>
+          <strong>{{ getDuration(record) }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="button button-primary" (click)="addRecord()">Add another experience</button>
+  </ng-template>
+</section>

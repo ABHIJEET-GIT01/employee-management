@@ -1,0 +1,90 @@
+<section class="section-shell" aria-labelledby="contact-section-title" [formGroup]="groupSignal()">
+  <div class="section-heading">
+    <h2 id="contact-section-title">Contact details</h2>
+    <p>Primary email and phone information for employee communications.</p>
+  </div>
+
+  <div class="field-grid">
+    <app-form-text-input
+      inputId="contact-email"
+      label="Email"
+      type="email"
+      placeholder="employee@company.com"
+      formControlName="email"
+      [ariaDescribedBy]="emailErrorId"
+      [ariaInvalid]="hasEmailError.toString()"
+    ></app-form-text-input>
+
+    <app-form-text-input
+      inputId="contact-phone"
+      label="Primary phone"
+      type="tel"
+      placeholder="+1 555 012 345"
+      formControlName="phone"
+      [ariaDescribedBy]="phoneErrorId"
+      [ariaInvalid]="hasPhoneError.toString()"
+    ></app-form-text-input>
+
+    <app-form-text-input
+      inputId="contact-work-phone"
+      label="Work phone"
+      type="tel"
+      placeholder="+1 555 987 654"
+      formControlName="workPhone"
+    ></app-form-text-input>
+
+    <app-form-text-input
+      inputId="contact-alternate-phone"
+      label="Alternate phone"
+      type="tel"
+      placeholder="+1 555 000 111"
+      formControlName="alternatePhone"
+      [ariaDescribedBy]="alternatePhoneErrorId"
+      [ariaInvalid]="hasAlternatePhoneError.toString()"
+    ></app-form-text-input>
+
+    <app-form-text-input
+      inputId="contact-emergency-name"
+      label="Emergency contact"
+      placeholder="Name of contact"
+      formControlName="emergencyContactName"
+    ></app-form-text-input>
+
+    <app-form-text-input
+      inputId="contact-emergency-phone"
+      label="Emergency contact phone"
+      type="tel"
+      placeholder="+1 555 999 888"
+      formControlName="emergencyContactPhone"
+      [ariaDescribedBy]="emergencyPhoneErrorId"
+      [ariaInvalid]="hasEmergencyPhoneError.toString()"
+    ></app-form-text-input>
+
+    <app-form-text-input
+      inputId="contact-otp"
+      label="OTP code"
+      placeholder="Enter 6-digit OTP"
+      formControlName="otpCode"
+      [ariaDescribedBy]="otpErrorId"
+      [ariaInvalid]="hasOtpError.toString()"
+    ></app-form-text-input>
+  </div>
+
+  <div class="error-list">
+    <p *ngIf="hasEmailError" class="error-message" [id]="emailErrorId">
+      {{ getControlError(email, errorMessages.email) }}
+    </p>
+    <p *ngIf="hasPhoneError" class="error-message" [id]="phoneErrorId">
+      {{ getControlError(phone, errorMessages.phone) }}
+    </p>
+    <p *ngIf="hasAlternatePhoneError" class="error-message" [id]="alternatePhoneErrorId">
+      {{ getControlError(alternatePhone, errorMessages.alternatePhone) }}
+    </p>
+    <p *ngIf="hasEmergencyPhoneError" class="error-message" [id]="emergencyPhoneErrorId">
+      {{ getControlError(emergencyContactPhone, errorMessages.emergencyContactPhone) }}
+    </p>
+    <p *ngIf="hasOtpError" class="error-message" [id]="otpErrorId">
+      {{ getControlError(otpCode, errorMessages.otpCode) }}
+    </p>
+  </div>
+</section>

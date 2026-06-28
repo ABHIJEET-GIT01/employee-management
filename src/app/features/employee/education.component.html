@@ -1,0 +1,79 @@
+<section class="section-shell" aria-labelledby="education-section-title">
+  <div class="section-heading">
+    <h2 id="education-section-title">Education</h2>
+    <p>Capture academic credentials with dynamic degree and graduation year records.</p>
+  </div>
+
+  <div *ngIf="education.length === 0; else recordList" class="empty-state">
+    <p>No education records yet. Add one to capture employee credentials.</p>
+    <button type="button" class="button button-secondary" (click)="addRecord()">Add education</button>
+  </div>
+
+  <ng-template #recordList>
+    <div class="record-list">
+      <div *ngFor="let record of education.controls; let idx = index; trackBy: trackByIndex">
+        <fieldset [formGroup]="record" class="form-section">
+          <legend>Record {{ idx + 1 }}</legend>
+
+          <div class="grid-two">
+            <div>
+              <app-form-text-input
+                inputId="school-{{ idx }}"
+                label="School"
+                placeholder="University name"
+                formControlName="school"
+              ></app-form-text-input>
+              <p class="field-error" *ngIf="record.controls.school.invalid && record.controls.school.touched">
+                {{ getControlError(record.controls.school) }}
+              </p>
+            </div>
+
+            <div>
+              <app-form-text-input
+                inputId="degree-{{ idx }}"
+                label="Degree"
+                placeholder="Degree"
+                formControlName="degree"
+              ></app-form-text-input>
+              <p class="field-error" *ngIf="record.controls.degree.invalid && record.controls.degree.touched">
+                {{ getControlError(record.controls.degree) }}
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-two">
+            <div>
+              <app-form-text-input
+                inputId="field-of-study-{{ idx }}"
+                label="Field of study"
+                placeholder="Computer Science"
+                formControlName="fieldOfStudy"
+              ></app-form-text-input>
+              <p class="field-error" *ngIf="record.controls.fieldOfStudy.invalid && record.controls.fieldOfStudy.touched">
+                {{ getControlError(record.controls.fieldOfStudy) }}
+              </p>
+            </div>
+
+            <div>
+              <app-form-text-input
+                inputId="graduation-year-{{ idx }}"
+                label="Graduation year"
+                placeholder="2026"
+                formControlName="graduationYear"
+              ></app-form-text-input>
+              <p class="field-error" *ngIf="record.controls.graduationYear.invalid && record.controls.graduationYear.touched">
+                {{ getControlError(record.controls.graduationYear) }}
+              </p>
+            </div>
+          </div>
+
+          <div class="record-actions">
+            <button type="button" class="button button-secondary" (click)="removeRecord(idx)">Remove record</button>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <button type="button" class="button button-primary" (click)="addRecord()">Add another record</button>
+  </ng-template>
+</section>

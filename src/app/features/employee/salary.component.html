@@ -1,0 +1,50 @@
+<section class="section-shell" aria-labelledby="salary-section-title" [formGroup]="group">
+  <div class="section-heading">
+    <h2 id="salary-section-title">Salary</h2>
+    <p>Salary structure and computed compensation summary.</p>
+  </div>
+
+  <div class="field-grid">
+    <app-form-text-input inputId="base-annual" label="Base annual salary" type="number" placeholder="0" formControlName="baseAnnual"></app-form-text-input>
+    <app-form-text-input inputId="bonus-annual" label="Bonus (annual)" type="number" placeholder="0" formControlName="bonusAnnual"></app-form-text-input>
+    <app-form-text-input inputId="allowances-annual" label="Allowances (annual)" type="number" placeholder="0" formControlName="allowancesAnnual"></app-form-text-input>
+    <app-form-text-input inputId="pf-annual" label="PF (annual)" type="number" placeholder="0" formControlName="pfAnnual"></app-form-text-input>
+    <app-form-text-input inputId="tax-annual" label="Tax (annual)" type="number" placeholder="0" formControlName="taxAnnual"></app-form-text-input>
+    <app-form-text-input inputId="ctc-annual" label="CTC (annual)" type="number" placeholder="0" formControlName="ctcAnnual"></app-form-text-input>
+
+    <div class="field-stack">
+      <label for="currency">Currency</label>
+      <select id="currency" formControlName="currency">
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+        <option value="GBP">GBP</option>
+      </select>
+    </div>
+
+    <div class="field-stack">
+      <label for="employment-type">Employment type</label>
+      <select id="employment-type" formControlName="employmentType">
+        <option value="fulltime">Full-time</option>
+        <option value="parttime">Part-time</option>
+        <option value="contract">Contract</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="salary-summary">
+    <div class="summary-row">
+      <div>
+        <p class="summary-label">Gross</p>
+        <p>{{ gross() | number:'1.0-2' }}</p>
+      </div>
+      <div>
+        <p class="summary-label">Deductions</p>
+        <p>{{ deductions() | number:'1.0-2' }}</p>
+      </div>
+      <div>
+        <p class="summary-label">Net pay</p>
+        <p>{{ netPay() | number:'1.0-2' }}</p>
+      </div>
+    </div>
+  </div>
+</section>

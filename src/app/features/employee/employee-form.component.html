@@ -1,0 +1,63 @@
+<section aria-labelledby="employee-form-heading" class="form-shell">
+  <header class="form-header">
+    <p class="eyebrow">Employee details</p>
+    <h2 id="employee-form-heading">Update employee profile</h2>
+    <p class="form-note">Fields are validated on blur and before submit.</p>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="field-grid">
+      <label for="first-name">First name</label>
+      <input id="first-name" type="text" formControlName="firstName" autocomplete="given-name" />
+      <div class="field-help" *ngIf="form.controls.firstName.invalid && form.controls.firstName.touched" role="alert">
+        <span *ngIf="form.controls.firstName.errors?.['required']">First name is required.</span>
+        <span *ngIf="form.controls.firstName.errors?.['maxlength']">First name must be 40 characters or fewer.</span>
+      </div>
+
+      <label for="last-name">Last name</label>
+      <input id="last-name" type="text" formControlName="lastName" autocomplete="family-name" />
+      <div class="field-help" *ngIf="form.controls.lastName.invalid && form.controls.lastName.touched" role="alert">
+        <span *ngIf="form.controls.lastName.errors?.['required']">Last name is required.</span>
+        <span *ngIf="form.controls.lastName.errors?.['maxlength']">Last name must be 40 characters or fewer.</span>
+      </div>
+
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" autocomplete="email" />
+      <div class="field-help" *ngIf="form.controls.email.invalid && form.controls.email.touched" role="alert">
+        <span *ngIf="form.controls.email.errors?.['required']">Email is required.</span>
+        <span *ngIf="form.controls.email.errors?.['email']">Enter a valid email address.</span>
+      </div>
+
+      <label for="role">Role</label>
+      <select id="role" formControlName="role">
+        <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+      </select>
+      <div class="field-help" *ngIf="form.controls.role.invalid && form.controls.role.touched" role="alert">
+        <span>Role selection is required.</span>
+      </div>
+
+      <label for="status">Status</label>
+      <select id="status" formControlName="status">
+        <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+      </select>
+      <div class="field-help" *ngIf="form.controls.status.invalid && form.controls.status.touched" role="alert">
+        <span>Status selection is required.</span>
+      </div>
+
+      <label for="hire-date">Hire date</label>
+      <input id="hire-date" type="date" formControlName="hireDate" />
+      <div class="field-help" *ngIf="form.controls.hireDate.invalid && form.controls.hireDate.touched" role="alert">
+        <span>Hire date is required.</span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="button button-primary" [disabled]="form.invalid">
+        Save employee
+      </button>
+      <button type="button" class="button button-secondary" (click)="onClear()">
+        Clear form
+      </button>
+    </div>
+  </form>
+</section>

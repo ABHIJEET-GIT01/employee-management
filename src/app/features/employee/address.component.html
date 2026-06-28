@@ -1,0 +1,133 @@
+<section class="section-shell" aria-labelledby="address-section-title" [formGroup]="groupSignal()">
+  <div class="section-heading">
+    <h2 id="address-section-title">Address</h2>
+    <p>Permanent and current address details for the employee.</p>
+  </div>
+
+  <div class="field-grid">
+    <label class="field-checkbox">
+      <input type="checkbox" [formControl]="sameAsPermanent" />
+      Same as permanent address
+    </label>
+  </div>
+
+  <div class="section-split-grid">
+    <fieldset class="address-card" formGroupName="permanent">
+      <legend>Permanent address</legend>
+
+      <app-form-text-input
+        inputId="permanent-line1"
+        label="Address line 1"
+        placeholder="123 Corporate Ave"
+        formControlName="line1"
+      ></app-form-text-input>
+
+      <app-form-text-input
+        inputId="permanent-line2"
+        label="Address line 2"
+        placeholder="Suite 250"
+        formControlName="line2"
+      ></app-form-text-input>
+
+      <div class="field-grid">
+        <div>
+          <label for="permanent-country">Country</label>
+          <select id="permanent-country" formControlName="country">
+            <option value="">Select country</option>
+            <option *ngFor="let country of countryOptions" [value]="country">{{ country }}</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="permanent-state">State</label>
+          <select id="permanent-state" formControlName="state">
+            <option value="">Select state</option>
+            <option *ngFor="let state of permanentStates()" [value]="state">{{ state }}</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="permanent-city">City</label>
+          <select id="permanent-city" formControlName="city">
+            <option value="">Select city</option>
+            <option *ngFor="let city of permanentCities()" [value]="city">{{ city }}</option>
+          </select>
+        </div>
+
+        <app-form-text-input
+          inputId="permanent-postal-code"
+          label="Postal code"
+          placeholder="Postal code"
+          formControlName="postalCode"
+        ></app-form-text-input>
+      </div>
+    </fieldset>
+
+    <fieldset class="address-card" formGroupName="current" [class.disabled]="sameAsPermanent.value">
+      <legend>Current address</legend>
+
+      <app-form-text-input
+        inputId="current-line1"
+        label="Address line 1"
+        placeholder="123 Corporate Ave"
+        formControlName="line1"
+      ></app-form-text-input>
+
+      <app-form-text-input
+        inputId="current-line2"
+        label="Address line 2"
+        placeholder="Suite 250"
+        formControlName="line2"
+      ></app-form-text-input>
+
+      <div class="field-grid">
+        <div>
+          <label for="current-country">Country</label>
+          <select id="current-country" formControlName="country">
+            <option value="">Select country</option>
+            <option *ngFor="let country of countryOptions" [value]="country">{{ country }}</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="current-state">State</label>
+          <select id="current-state" formControlName="state">
+            <option value="">Select state</option>
+            <option *ngFor="let state of currentStates()" [value]="state">{{ state }}</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="current-city">City</label>
+          <select id="current-city" formControlName="city">
+            <option value="">Select city</option>
+            <option *ngFor="let city of currentCities()" [value]="city">{{ city }}</option>
+          </select>
+        </div>
+
+        <app-form-text-input
+          inputId="current-postal-code"
+          label="Postal code"
+          placeholder="Postal code"
+          formControlName="postalCode"
+        ></app-form-text-input>
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="validation-summary" *ngIf="hasPermanentErrors || hasCurrentErrors">
+    <p class="validation-heading">Please fix the following address fields:</p>
+    <ul>
+      <li *ngIf="permanentGroup.controls['line1'].invalid">{{ getControlError(permanentGroup.controls['line1']) }}</li>
+      <li *ngIf="permanentGroup.controls['country'].invalid">{{ getControlError(permanentGroup.controls['country']) }}</li>
+      <li *ngIf="permanentGroup.controls['state'].invalid">{{ getControlError(permanentGroup.controls['state']) }}</li>
+      <li *ngIf="permanentGroup.controls['city'].invalid">{{ getControlError(permanentGroup.controls['city']) }}</li>
+      <li *ngIf="permanentGroup.controls['postalCode'].invalid">{{ getControlError(permanentGroup.controls['postalCode']) }}</li>
+      <li *ngIf="!sameAsPermanent.value && currentGroup.controls['line1'].invalid">{{ getControlError(currentGroup.controls['line1']) }}</li>
+      <li *ngIf="!sameAsPermanent.value && currentGroup.controls['country'].invalid">{{ getControlError(currentGroup.controls['country']) }}</li>
+      <li *ngIf="!sameAsPermanent.value && currentGroup.controls['state'].invalid">{{ getControlError(currentGroup.controls['state']) }}</li>
+      <li *ngIf="!sameAsPermanent.value && currentGroup.controls['city'].invalid">{{ getControlError(currentGroup.controls['city']) }}</li>
+      <li *ngIf="!sameAsPermanent.value && currentGroup.controls['postalCode'].invalid">{{ getControlError(currentGroup.controls['postalCode']) }}</li>
+    </ul>
+  </div>
+</section>

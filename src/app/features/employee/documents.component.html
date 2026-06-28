@@ -1,0 +1,95 @@
+<section class="section-shell" aria-labelledby="documents-section-title">
+  <div class="section-heading">
+    <h2 id="documents-section-title">Documents</h2>
+    <p>Upload multiple documents with drag-and-drop support, preview, progress, and retry controls.</p>
+  </div>
+
+  <div
+    class="dropzone"
+    [class.drag-over]="dragOver"
+    (drop)="onDrop($event)"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave()"
+  >
+    <p>Drag and drop files here</p>
+    <p>or</p>
+    <button type="button" class="button button-secondary" (click)="fileInput?.click()">Choose files</button>
+    <input #fileInput type="file" multiple hidden (change)="onFileInput($event)" />
+  </div>
+
+  <div *ngIf="documents.length === 0" class="empty-state">
+    <p>No documents are attached yet.</p>
+  </div>
+
+  <div class="document-list" *ngIf="documents.length > 0">
+    <div class="document-card" *ngFor="let document of documents.controls; let idx = index; trackBy: trackByIndex" [formGroup]="document">
+      <div class="document-header">
+        <div>
+          <h3>Document {{ idx + 1 }}</h3>
+          <p class="subtitle">Upload a file and preview it before finalizing.</p>
+        </div>
+        <button type="button" class="button button-secondary" (click)="removeDocument(idx)">Remove</button>
+      </div>
+
+      <div class="upload-preview" *ngIf="getPreviewUrl(idx); else fileDetails">
+        <img [src]="getPreviewUrl(idx)" alt="Document preview" />
+      </div>
+      <ng-template #fileDetails>
+        <div class="upload-placeholder">No preview available</div>
+      </ng-template>
+
+      <div class="grid-two">
+        <app-form-text-input
+          inputId="document-name-{{ idx }}"
+          label="Name"
+          placeholder="Resume"
+          formControlName="name"
+        ></app-form-text-input>
+
+        <app-form-text-input
+          inputId="document-type-{{ idx }}"
+          label="Type"
+          placeholder="Resume, ID, Certification"
+          formControlName="type"
+        ></app-form-text-input>
+      </div>
+
+      <div class="grid-two">
+        <div>
+          <label class="field-label" for="uploaded-{{ idx }}">Uploaded on</label>
+          <input id="uploaded-{{ idx }}" type="date" formControlName="uploadedOn" class="field-input" />
+        </div>
+        <div>
+          <label class="field-label">Upload status</label>
+          <div class="upload-status">
+            <span>{{ uploadStates.get(idx)?.status || 'idle' }}</span>
+            <span *ngIf="uploadStates.get(idx)?.progress !== undefined">{{ uploadStates.get(idx)?.progress }}%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-bar" *ngIf="uploadStates.get(idx)?.status !== 'idle'">
+        <div class="progress-fill" [style.width.%]="uploadStates.get(idx)?.progress || 0"></div>
+      </div>
+
+      <div class="document-actions">
+        <button
+          type="button"
+          class="button button-secondary"
+          [disabled]="uploadStates.get(idx)?.status === 'uploading'"
+          (click)="uploadDocument(idx)"
+        >
+          Upload
+        </button>
+        <button
+          type="button"
+          class="button button-secondary"
+          *ngIf="uploadStates.get(idx)?.status === 'failed'"
+          (click)="retryUpload(idx)"
+        >
+          Retry
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+<section aria-labelledby="employee-table-heading" class="employee-table-shell">
+  <header class="table-header">
+    <div>
+      <p class="eyebrow">Team directory</p>
+      <h2 id="employee-table-heading">Employee roster</h2>
+    </div>
+    <p class="table-note">Select a row to update employee details or remove a record.</p>
+  </header>
+
+  <div class="table-scroll">
+    <table class="employee-table">
+      <caption class="sr-only">Employee directory and status listing</caption>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Role</th>
+          <th scope="col">Status</th>
+          <th scope="col">Hire date</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let employee of employees; trackBy: trackById" [attr.aria-selected]="employee.id === selectedEmployeeId" class="employee-row">
+          <td>
+            <button type="button" class="row-button" (click)="onSelect(employee.id)">
+              {{ employee.personal.firstName }} {{ employee.personal.lastName }}
+            </button>
+          </td>
+          <td>{{ employee.role }}</td>
+          <td>{{ employee.status }}</td>
+          <td>
+            <button type="button" class="button button-secondary" (click)="onDelete(employee.id)">
+              Remove
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

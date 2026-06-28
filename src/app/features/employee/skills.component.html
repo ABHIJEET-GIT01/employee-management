@@ -1,0 +1,79 @@
+<section class="section-shell" aria-labelledby="skills-section-title">
+  <div class="section-heading">
+    <h2 id="skills-section-title">Skills</h2>
+    <p>Capture skill chips, autocomplete suggestions, experience years, and rating for each core competency.</p>
+  </div>
+
+  <div *ngIf="skills.length === 0; else skillBlocks" class="empty-state">
+    <p>No skills have been added yet.</p>
+    <button type="button" class="button button-secondary" (click)="addSkill()">Add skill</button>
+  </div>
+
+  <ng-template #skillBlocks>
+    <div class="skill-chip-list" *ngIf="skills.length > 0">
+      <span class="skill-chip" *ngFor="let group of skills.controls; let idx = index; trackBy: trackByIndex">
+        {{ group.controls.name.value || 'New skill' }}
+      </span>
+    </div>
+
+    <div class="skill-list">
+      <div class="skill-card" *ngFor="let group of skills.controls; let idx = index; trackBy: trackByIndex" [formGroup]="group">
+        <div class="skill-card-header">
+          <h3>Skill {{ idx + 1 }}</h3>
+          <button type="button" class="button button-secondary" (click)="removeSkill(idx)">Remove</button>
+        </div>
+
+        <div class="grid-three">
+          <div>
+            <app-form-text-input
+              inputId="skill-name-{{ idx }}"
+              label="Skill"
+              placeholder="e.g. TypeScript"
+              formControlName="name"
+            ></app-form-text-input>
+            <p class="field-error" *ngIf="group.controls.name.invalid && group.controls.name.touched">
+              {{ getControlError(group.controls.name) }}
+            </p>
+            <div class="autocomplete-suggestions" *ngIf="group.controls.name.value && getFilterOptions(group.controls.name.value).length">
+              <p class="autocomplete-label">Suggested skills</p>
+              <button
+                type="button"
+                class="suggestion-item"
+                *ngFor="let option of getFilterOptions(group.controls.name.value)"
+                (click)="group.controls.name.setValue(option)">
+                {{ option }}
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="years-{{ idx }}">Years of experience</label>
+            <input
+              id="years-{{ idx }}"
+              type="number"
+              formControlName="yearsExperience"
+              min="0"
+              max="50"
+              class="field-input"
+            />
+            <p class="field-error" *ngIf="group.controls.yearsExperience.invalid && group.controls.yearsExperience.touched">
+              {{ getControlError(group.controls.yearsExperience) }}
+            </p>
+          </div>
+
+          <div>
+            <label class="field-label" for="rating-{{ idx }}">Rating</label>
+            <select id="rating-{{ idx }}" formControlName="rating" class="field-input">
+              <option *ngFor="let rating of ratingOptions" [value]="rating">{{ rating }}</option>
+            </select>
+            <p class="field-error" *ngIf="group.controls.rating.invalid && group.controls.rating.touched">
+              {{ getControlError(group.controls.rating) }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="button button-primary" (click)="addSkill()">Add another skill</button>
+  </ng-template>
+</section>
